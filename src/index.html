@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ScoreTracker · 成绩追踪分析</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <div class="brand-name">ScoreTracker</div>
+        <div class="brand-sub">成绩追踪分析 · Rust 版</div>
+      </div>
+    </div>
+    <nav class="side-nav" id="sideNav">
+      <button class="side-item" data-act="add">添加成绩</button>
+      <button class="side-item" data-act="csv">导出成绩数据为 CSV</button>
+      <button class="side-item" data-act="png">保存当前页图表为 PNG</button>
+      <button class="side-item" data-act="pdf">导出全部图表 + 成绩到 PDF</button>
+      <button class="side-item" data-act="import">导入 CSV 成绩数据</button>
+    </nav>
+    <div class="side-foot">v1.0.0 · 纯本地 · 数据存于 exe 同级目录</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="tabs">
+        <button class="tab active" data-main="score">查看成绩数据</button>
+        <button class="tab" data-main="rank">排名分析</button>
+      </div>
+      <div class="top-actions">
+        <button class="ghost-btn" id="btnTable">成绩数据表</button>
+        <button class="ghost-btn" id="btnTheme">Dark</button>
+      </div>
+    </header>
+
+    <section class="subtabs" id="subtabs"></section>
+
+    <section class="stage">
+      <div class="notice" id="notice" hidden></div>
+      <div class="chart-host" id="chartHost"></div>
+      <div class="empty" id="empty" hidden>
+        <div id="emptyText">记录不足 2 条，无法生成趋势图</div>
+        <div class="hint" id="emptyHint">先在左侧「添加成绩」录入至少两次考试</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 右侧详情面板 -->
+  <aside class="panel" id="panel" aria-hidden="true">
+    <div class="panel-head">
+      <div>
+        <div class="panel-title" id="panelTitle">—</div>
+        <div class="panel-sub" id="panelSub">—</div>
+      </div>
+      <button class="icon-btn" id="panelClose" title="收起">×</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+    <div class="panel-foot" id="panelFoot" hidden>
+      <button class="btn ghost" id="btnRemarkCancel">取消</button>
+      <button class="btn primary" id="btnRemarkSave">保存</button>
+    </div>
+  </aside>
+
+  <!-- 添加 / 编辑成绩 -->
+  <div class="overlay" id="ovForm">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="formTitle">添加成绩</h2>
+        <button class="icon-btn" data-close="ovForm">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid" id="formGrid"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" data-close="ovForm">取消</button>
+        <button class="btn primary" id="btnFormSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成绩数据表 -->
+  <div class="overlay" id="ovTable">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h2>成绩数据表</h2>
+        <button class="icon-btn" data-close="ovTable">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-wrap" id="tableWrap"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" data-close="ovTable">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导入冲突 -->
+  <div class="overlay" id="ovImport">
+    <div class="modal" style="width:min(620px,calc(100vw - 80px))">
+      <div class="modal-head">
+        <h2>导入 CSV 成绩数据</h2>
+        <button class="icon-btn" data-close="ovImport">×</button>
+      </div>
+      <div class="modal-body" id="importBody"></div>
+      <div class="modal-foot" id="importFoot">
+        <button class="btn ghost" data-close="ovImport">取消</button>
+        <button class="btn ghost" id="btnImportSkip">跳过重复</button>
+        <button class="btn primary" id="btnImportOverwrite">覆盖重复</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认框（避免依赖 WebView 原生 confirm） -->
+  <div class="overlay" id="ovConfirm">
+    <div class="modal" style="width:min(460px,calc(100vw - 80px))">
+      <div class="modal-head">
+        <h2 id="confirmTitle">确认操作</h2>
+        <button class="icon-btn" data-close="ovConfirm">×</button>
+      </div>
+      <div class="modal-body" id="confirmBody" style="padding-bottom:16px;font-size:13.5px;line-height:1.8;color:var(--text2)"></div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="confirmNo">取消</button>
+        <button class="btn primary" id="confirmYes">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="busy" id="busy"><div class="busy-card"><div class="spinner"></div><div class="t" id="busyTitle">处理中…</div><div class="s" id="busySub"></div></div></div>
+</div>
+
+<script src="assets/echarts.min.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "ScoreTracker 默认能力：仅本窗口、仅核心接口",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

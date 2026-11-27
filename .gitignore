@@ -1,0 +1,18 @@
+# Rust / Tauri 构建中间物
+src-tauri/target/
+src-tauri/gen/
+
+# 本地数据（个人成绩库与导出文件）
+score.db
+score.db-journal
+export/
+
+# 发布产物（exe 4.7MB，建议走 GitHub Releases 附件；保留在仓库内也不必再提交）
+release/*.exe
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
