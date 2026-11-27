@@ -10,6 +10,14 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%20desktop-5B86C2)
 ![Size](https://img.shields.io/badge/exe-4.7%20MB-66A89A)
 
+## 下载
+
+Windows x64 单文件，双击即用（无需安装、无需 Python/Rust 环境，仅依赖系统自带 WebView2）：
+
+**https://github.com/Tianyuyingchen/ScoreTracker-Rust/releases/download/v1.0.0/ScoreTracker_Rust_v1.0.0.exe**
+
+> 仓库内只存放源代码与文档，可执行文件以 [Releases](https://github.com/Tianyuyingchen/ScoreTracker-Rust/releases) 附件形式分发。
+
 ## 功能一览
 
 - **六科成绩录入**：语文 / 数学 / 英语（满分 150）、物理 / 化学 / 生物（满分 100）；分数支持小数（最多两位）。化学、生物区分「赋分前原始分」与「赋分后最终分」，总分同时给出赋前、赋后两种口径（由 Rust 计算，前端只读）。
@@ -89,9 +97,10 @@ ScoreTracker-Rust/
 │  └─ src/                   # main / db / csvio / pdf / commands / selftest
 ├─ docs/UI配色基准.md
 ├─ 使用手册.md                # 面向使用者的完整手册（十三章）
-└─ release/
-   └─ ScoreTracker_Rust_v1.0.0.exe   # 4.7 MB 单文件（已随附，仓库内仅供下载）
+└─ .gitignore                # target/gen、score.db、export/、release/*.exe 均不入库
 ```
+
+> 可执行文件不在仓库内，见上方「下载」或 Releases 页面。
 
 ## 使用手册
 
