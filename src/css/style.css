@@ -129,11 +129,13 @@ button { font-family: inherit; cursor: pointer; }
   display: flex; flex-direction: column;
   transition: background-color .25s ease;
 }
+/* 排名提示条：参与文档流（居中占一行），不压住下方的图例 */
 .notice {
-  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  position: static; align-self: center; flex: 0 0 auto;
+  margin: 10px 0 0;
   background: var(--s2); color: var(--text2);
-  font-size: 12.5px; padding: 6px 14px; border-radius: 999px;
-  z-index: 3; white-space: nowrap;
+  font-size: 12.5px; padding: 5px 14px; border-radius: 999px;
+  white-space: nowrap;
 }
 .chart-host { flex: 1; min-height: 0; padding: 6px 8px 8px; }
 .empty {
